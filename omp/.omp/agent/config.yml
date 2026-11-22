@@ -5,14 +5,14 @@ theme:
 setupVersion: 3
 modelRoles:
   default: anthropic/claude-opus-5-5
-  slow: anthropic/claude-fable-5-1:auto
+  slow: anthropic/claude-fable-5-2:auto
   task: anthropic/claude-opus-5-5:xhigh
   commit: anthropic/claude-sonnet-5-5:auto
   smol: anthropic/claude-sonnet-5-5
-  vision: openai-codex/gpt-6.1-sol
+  vision: openai-codex/gpt-6.2-sol:auto
   plan: anthropic/claude-opus-5-5:auto
-  advisor: openai-codex/gpt-6.1-sol:auto
-  security: anthropic/claude-mythos-5-1:auto
+  advisor: openai-codex/gpt-6.2-sol:auto
+  security: anthropic/claude-mythos-5-2:auto
 cycleOrder:
   - default
   - task
