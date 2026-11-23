@@ -3,7 +3,12 @@
 
 app.stt.toggle: Alt+S
 
-# Ctrl+N/Ctrl+P are rewritten to Down/Up by the emacs-nav-keys extension,
-# so model cycling moves off Ctrl+P and backward cycling is disabled.
+# Emacs-style Ctrl+N/Ctrl+P: move through completion popups and selectors,
+# and move lines/history in the editor. Model cycling moves off Ctrl+P and
+# backward cycling is disabled.
+tui.select.up: [Up, Ctrl+P]
+tui.select.down: [Down, Ctrl+N]
+tui.editor.cursorUp: [Up, Ctrl+P]
+tui.editor.cursorDown: [Down, Ctrl+N]
 app.model.cycleForward: Alt+Shift+M
 app.model.cycleBackward: []
