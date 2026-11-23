@@ -27,7 +27,7 @@ function __git_worktree_transform --description "emit fzf actions for git-select
       or echo accept
     case ctrl-x
       test $mode = browse
-      and echo "execute-silent(git worktree remove --force {2}; git worktree prune)+$records"
+      and echo "execute-silent(git worktree remove --force {3}; git worktree prune)+$records"
       or echo ignore
     case esc
       test $mode = create; and echo $browse; or echo abort

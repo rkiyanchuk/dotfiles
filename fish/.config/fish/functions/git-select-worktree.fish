@@ -5,16 +5,19 @@ if status is-interactive; and type -q fzf; and type -q git
     # mode-sensitive key routes through __git_worktree_transform, which prints
     # the actions to run; see that function for why this isn't a nested prompt.
     # Records come from __git_worktree_records so reload can re-run it via
-    # `fish -c` after a create or delete.
+    # `fish -c` after a create or delete. Splitting on newline too makes the
+    # path, meta line and real path fields 1-3; --nth=1 searches only the path,
+    # otherwise fzf prefers the identically named branch in the dim meta line
+    # (whitespace-boundary bonus) and highlights the match there instead.
     set -l target (__git_worktree_records | fzf --read0 --gap --ansi \
       --layout=reverse --height=50% \
       --prompt='worktree ❯ ' \
-      --delimiter=\t --with-nth=1 --accept-nth=2 \
+      --delimiter='[\t\n]' --with-nth=1,2 --nth=1 --accept-nth=3 \
       --list-border=rounded \
       --list-label=' ctrl-a: add · ctrl-x: remove ' \
       --list-label-pos='-3:bottom' \
       --color='list-label:dim' \
-      --preview="git -C {2} hist -n 20 --color --graph" \
+      --preview="git -C {3} hist -n 20 --color --graph" \
       --bind="ctrl-a:transform(fish -c '__git_worktree_transform ctrl-a')" \
       --bind="enter:transform(fish -c '__git_worktree_transform enter')" \
       --bind="ctrl-x:transform(fish -c '__git_worktree_transform ctrl-x')" \

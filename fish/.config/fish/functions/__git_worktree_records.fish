@@ -14,10 +14,10 @@ function __git_worktree_records --description "emit NUL-delimited git worktree r
     set -l meta $sha $ref
     string match -qr '(?m)^locked' -- $block; and set -a meta locked
     string match -qr '(?m)^prunable' -- $block; and set -a meta prunable
-    # Field 1 = display (bold path + dim meta line), field 2 = real path (hidden,
-    # used for cd, delete and preview). The display's embedded newline must stay
-    # literal, so printf the whole record in one shot — a `set` intermediate
-    # would split it on the newline.
+    # Fields (split on tab and newline): 1 = bold path, 2 = dim meta line,
+    # 3 = real path (hidden, used for cd, delete and preview). The display's
+    # embedded newline must stay literal, so printf the whole record in one
+    # shot — a `set` intermediate would split it on the newline.
     printf '\e[1m%s\e[0m\n    \e[2m%s\e[0m\t%s\0' (string replace -- $HOME '~' $path) (string join '  ·  ' $meta) $path
   end
 end
