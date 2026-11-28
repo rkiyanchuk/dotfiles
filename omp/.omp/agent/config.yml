@@ -153,3 +153,18 @@ disabledExtensions:
 emojiAutocomplete: false
 update:
   auto: true
+tools:
+  restrictedFolders:
+    - ~/Documents/Profession
+    - ~/Documents/Resources
+    - ~/.ssh
+    - ~/Library/Keychains
+    - ~/Library/Cookies
+    - ~/Library/Accounts
+    - ~/Library/Application Support
+    - ~/Library/Containers
+    - ~/Library/Group Containers
+    - ~/Library/Mail
+    - ~/Library/Messages
+    - ~/Library/Safari
+    - ~/Library/Passes
