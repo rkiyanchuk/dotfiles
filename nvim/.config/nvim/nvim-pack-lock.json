@@ -25,6 +25,10 @@
       "rev": "4992bced282c4cd9d3ac7a7522a1baabbfe62a2a",
       "src": "https://github.com/RaafatTurki/hex.nvim"
     },
+    "indent-o-matic": {
+      "rev": "0fadef43f311f673b6de0e39ceed3cc69fd49062",
+      "src": "https://github.com/Darazaki/indent-o-matic"
+    },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
