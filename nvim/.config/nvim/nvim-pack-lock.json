@@ -39,11 +39,11 @@
     },
     "mini.icons": {
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
-      "src": "https://github.com/echasnovski/mini.icons"
+      "src": "https://github.com/nvim-mini/mini.icons"
     },
     "mini.pairs": {
       "rev": "e332261859814c307e72458222070f84b6d6f4e8",
-      "src": "https://github.com/echasnovski/mini.pairs"
+      "src": "https://github.com/nvim-mini/mini.pairs"
     },
     "nvim-highlight-colors": {
       "rev": "e4c7af0211866162d999ce0bdd6a029302e19139",

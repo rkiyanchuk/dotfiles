@@ -96,7 +96,7 @@ vim.keymap.set("v", "<D-/>", "gc",  { remap = true, desc = "Toggle comment" })
 
 vim.pack.add({
     { src = 'https://github.com/navarasu/onedark.nvim',              name = 'onedark.nvim' },
-    { src = 'https://github.com/echasnovski/mini.icons',             name = 'mini.icons' },
+    { src = 'https://github.com/nvim-mini/mini.icons',              name = 'mini.icons' },
     { src = 'https://github.com/b0o/SchemaStore.nvim',              name = 'SchemaStore.nvim' },
 
     { src = 'https://github.com/stevearc/aerial.nvim',              name = 'aerial.nvim' },
@@ -110,7 +110,7 @@ vim.pack.add({
     { src = 'https://github.com/Darazaki/indent-o-matic',           name = 'indent-o-matic' },
     { src = 'https://github.com/mason-org/mason.nvim',              name = 'mason.nvim' },
     { src = 'https://github.com/RaafatTurki/hex.nvim',             name = 'hex.nvim' },
-    { src = 'https://github.com/echasnovski/mini.pairs',            name = 'mini.pairs' },
+    { src = 'https://github.com/nvim-mini/mini.pairs',              name = 'mini.pairs' },
 
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter',   name = 'nvim-treesitter' },
 
