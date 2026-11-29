@@ -59,7 +59,9 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "network": {
-      "allowedDomains": ["api.anthropic.com"]
+      "allowedDomains": [
+        "api.anthropic.com"
+      ]
     }
   },
   "spinnerVerbs": {
@@ -76,5 +78,18 @@
     "mode": "hold"
   },
   "theme": "auto",
-  "remoteControlAtStartup": false
+  "remoteControlAtStartup": false,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
 }
