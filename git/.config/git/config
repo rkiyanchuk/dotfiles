@@ -8,11 +8,9 @@
 
 [gpg "ssh"]
     allowedSignersFile = ~/.ssh/allowed_signers
-    program = ssh-keygen
 
 [core]
     precomposeUnicode = true
-    editor = $EDITOR
 
 [init]
     defaultBranch = main
@@ -22,11 +20,11 @@
 
 [credential "https://github.com"]
 	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 
 [apply]
     whitespace = warn
