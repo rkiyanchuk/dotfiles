@@ -56,6 +56,9 @@ install-deps:
             echo "{{ orange }}==> Installing packages via pacman...{{ reset }}"
             sudo pacman -Syu --noconfirm
             sudo pacman -S --needed --noconfirm {{ deps_arch }}
+            # config.fish falls back to LC_ALL=en_US.UTF-8, which Arch doesn't generate
+            sudo sed -i 's/^#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+            sudo locale-gen
             ;;
         ubuntu)
             echo "{{ orange }}==> Installing packages via apt...{{ reset }}"
