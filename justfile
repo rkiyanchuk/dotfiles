@@ -76,6 +76,12 @@ install-deps:
             fi
             ;;
     esac
+    # omp isn't in the Linux repos; its installer drops a self-updating binary
+    # into ~/.local/bin
+    if [[ "{{ os }}" != "macos" ]] && ! command -v omp &> /dev/null; then
+        echo "{{ orange }}==> Installing omp...{{ reset }}"
+        curl -fsSL https://omp.sh/install | sh
+    fi
 
 # Stow all dotfiles packages
 config: config-cli config-gui plugins
