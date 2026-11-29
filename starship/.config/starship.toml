@@ -15,14 +15,14 @@ error_symbol = "[❯](red)"
 disabled = false
 
 [username]
+detect_env_vars = ['SSH_CONNECTION', 'LC_REX_REMOTE']
 format = '[$user]($style)'
 style_user = 'bold green'
 
 [hostname]
 ssh_only = false
 detect_env_vars = ['SSH_CONNECTION', 'LC_REX_REMOTE']
-format = '[$ssh_symbol](dimmed)[$hostname]($style) '
-ssh_symbol = "@"
+format = '[@](dimmed)[$hostname]($style) '
 style = 'bold blue'
 
 [env_var.ZMX_SESSION]
