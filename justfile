@@ -24,6 +24,9 @@ packages_gui := "ghostty wireshark ssh zed"
 # Detect the current OS
 os := if os() == "macos" { "macos" } else if path_exists("/etc/arch-release") == "true" { "arch" } else { "ubuntu" }
 
+# Every package to stow on this OS
+packages := if os == "macos" { packages_cli + " " + packages_gui } else { packages_cli }
+
 export PATH := if os() == "macos" { env("PATH") } else { env("HOME") + "/.local/bin:" + env("PATH") }
 
 # Setup dotfiles
@@ -87,20 +90,17 @@ config-gui:
 # Restow dotfiles after config changes
 reconfig:
     @echo "==> Restowing dotfiles..."
-    stow -Rvv {{ packages_cli }}
-    stow -Rvv {{ packages_gui }}
+    stow -Rvv {{ packages }}
 
 # Remove all stowed dotfiles
 unconfig:
     @echo "==> Removing dotfiles..."
-    stow -Dvv {{ packages_cli }}
-    stow -Dvv {{ packages_gui }}
+    stow -Dvv {{ packages }}
 
 # Dry-run stow to check for conflicts
 config-check:
     @echo "Testing stow installation (dry run)..."
-    stow -nvv {{ packages_cli }}
-    stow -nvv {{ packages_gui }}
+    stow -nvv {{ packages }}
 
 # Configure Fish shell as default
 set-shell:
