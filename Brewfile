@@ -3,7 +3,6 @@
 
 tap "can1357/tap" # omp
 tap "daipeihust/tap" # im-select
-tap "terror/tap" # just-lsp
 
 # Core CLI tools
 brew "fish"
@@ -26,6 +25,7 @@ brew "neovim"
 brew "tree-sitter-cli"
 brew "tmux"
 brew "tree"
+brew "watch"
 brew "grc"
 brew "mosh"
 
@@ -39,9 +39,13 @@ brew "ldns"
 brew "mtr"
 brew "wget"
 cask "wireshark-app"
+cask "tailscale-app"
 
 # System tools
 brew "im-select"
+brew "duti"
+cask "alt-tab"
+cask "raycast"
 cask "cleanshot"
 cask "cursorcerer"
 cask "istat-menus"
@@ -64,12 +68,14 @@ brew "gh"
 brew "ghz"
 brew "git"
 brew "git-lfs"
-brew "golang"
+brew "go"
+brew "gopls"
 brew "golangci-lint"
 brew "gosec"
 brew "httpie"
 brew "iperf"
-brew "just-lsp", tap: "terror/tap"
+brew "just"
+brew "just-lsp"
 brew "make"
 brew "omp", tap: "can1357/tap"
 brew "ruff"
@@ -77,6 +83,7 @@ brew "rustup"
 brew "tectonic"
 brew "tokei"
 brew "uv"
+brew "zig"
 
 cask "dash"
 cask "orbstack"
@@ -84,6 +91,15 @@ cask "hoppscotch"
 cask "sage"
 cask "utm"
 cask "visual-studio-code"
+cask "drawio"
+cask "gcloud-cli"
+cask "postman"
+cask "quarto"
+cask "tablepro"
+
+# Fonts
+cask "font-ibm-plex-sans"
+cask "font-symbols-only-nerd-font"
 
 # Security
 brew "age"
@@ -91,15 +107,18 @@ brew "bcrypt"
 brew "cfssl"
 brew "gnupg"
 brew "hashcat"
+brew "ddrescue"
 brew "nmap"
 brew "semgrep"
 brew "sha3sum"
 brew "sipcalc"
+brew "sleuthkit"
 brew "sslscan"
 
 cask "burp-suite"
 cask "proxyman"
-# cask "whatsyoursign" # Shows a files cryptographic signing information.
+cask "pareto-security"
+cask "whatsyoursign" # Shows a files cryptographic signing information.
 # cask "taskexplorer" # Supercharged Activity monitor
 # cask "knockknock" # KnockKnock uncovers persistently installed software in order to generically reveal such malware
 
@@ -112,6 +131,7 @@ cask "obs"
 cask "the-unarchiver"
 
 # Misc
+cask "obsidian"
 cask "discord"
 cask "slack"
 cask "zoom"
