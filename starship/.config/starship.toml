@@ -19,6 +19,8 @@ format = '[$user]($style)'
 style_user = 'bold green'
 
 [hostname]
+ssh_only = false
+detect_env_vars = ['SSH_CONNECTION', 'LC_REX_REMOTE']
 format = '[$ssh_symbol](dimmed)[$hostname]($style) '
 ssh_symbol = "@"
 style = 'bold blue'
