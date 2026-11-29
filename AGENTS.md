@@ -39,7 +39,7 @@ just config-check          # DRY RUN: stow -nvv, detects conflicts — run befor
 just reconfig              # stow -Rvv after changing which files a package tracks
 just unconfig              # stow -Dvv, remove all symlinks
 just install-deps          # Brewfile / pacman / apt, per detected OS
-just plugins               # -> plugins-{tmux,yazi,claude,omp,nvim,fish}
+just plugins               # -> plugins-{tmux,yazi,claude,omp,fish}
 just set-hostname <name>   # macOS only
 just obsidian-config pull ~/path/to/vault
 ```

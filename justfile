@@ -119,7 +119,7 @@ set-shell:
 # Install all third-party plugins and runtime deps. `plugins-claude` is
 # deliberately excluded: the `claude` package still deploys its config, but
 # installing Claude Code's plugins is opt-in via `just plugins-claude`.
-plugins: plugins-yazi plugins-omp plugins-nvim plugins-fish
+plugins: plugins-yazi plugins-omp plugins-fish
 
 # Install yazi packages (flavors/plugins) declared in package.toml
 plugins-yazi:
@@ -229,11 +229,6 @@ plugins-fish:
     set -euo pipefail
     echo "{{ orange }}==> Installing Fisher and Fish plugins...{{ reset }}"
     fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher && fisher update'
-
-# Install pynvim for Neovim Python support
-plugins-nvim:
-    @echo "{{ orange }}==> Installing pynvim for Neovim...{{ reset }}"
-    uv tool install --upgrade pynvim
 
 # MacOS: enable key repeat (disables press-and-hold)
 [macos]
