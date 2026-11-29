@@ -505,8 +505,8 @@ require("gitsigns").setup({
         -- There's no need for next/prev hunk keymaps for diff buffers
         -- since they support them natively.
         if not vim.wo.diff then
-            vim.keymap.set("n", "]c", gitsigns.next_hunk, { buffer = buffer, desc = "Goto next change" })
-            vim.keymap.set("n", "[c", gitsigns.prev_hunk, { buffer = buffer, desc = "Goto previous change" })
+            vim.keymap.set("n", "]c", function() gitsigns.nav_hunk("next") end, { buffer = buffer, desc = "Goto next change" })
+            vim.keymap.set("n", "[c", function() gitsigns.nav_hunk("prev") end, { buffer = buffer, desc = "Goto previous change" })
         end
 
         vim.keymap.set("n", "<Leader>hs", function()
