@@ -10,7 +10,7 @@ set --query VISUAL; or set --export --global VISUAL nvim
 set --query EDITOR; or set --export --global EDITOR nvim
 set --export --global CLICOLOR 1  # Turn on colors for some BSD tools
 set --export --global GPG_TTY (tty)  # Setup TTY for GPG pinetry
-set --export --global LESS "FRX"
+set --export --global LESS "FR"
 
 # tmux draws `_` instead of wide/Nerd Font glyphs when its client locale isn't
 # UTF-8, and SSH clients like Echo (iOS) or PuTTY forward no LANG at all. Unset
@@ -32,12 +32,7 @@ if test (uname) = "Darwin"
     # keying state off it (zmx sockets) would see /tmp instead and split in two.
     set --query TMPDIR; or set --export --global TMPDIR (getconf DARWIN_USER_TEMP_DIR)
 
-    if type -q brew
-        eval "$(brew shellenv)"
-    end
-
-    fish_add_path --global /opt/homebrew/bin/     # packages installed by homebrew
-    fish_add_path --global /opt/homebrew/sbin     # packages installed by homebrew
+    test -x /opt/homebrew/bin/brew; and /opt/homebrew/bin/brew shellenv fish | source
     fish_add_path --global "/Applications/IntelliJ IDEA.app/Contents/MacOS" # Add IntelliJ IDEA
     fish_add_path --prepend --move (brew --prefix uutils-coreutils)/libexec/uubin # Add uutils coreutils to PATH, ensuring it takes precedence over macOS built-ins
 
@@ -47,10 +42,12 @@ if test (uname) = "Darwin"
     # Load Keychain-stored SSH keys into agent only if the agent has none yet —
     # otherwise --apple-load-keychain walks the macOS Security Server and adds ~1s
     # to every shell startup. Backgrounded so the prompt doesn't wait.
-    ssh-add -l >/dev/null 2>&1
-    if test $status -eq 1
-        ssh-add --apple-load-keychain 2>/dev/null &
-        disown
+    if status is-interactive
+        ssh-add -l >/dev/null 2>&1
+        if test $status -eq 1
+            ssh-add --apple-load-keychain 2>/dev/null &
+            disown
+        end
     end
 end
 
