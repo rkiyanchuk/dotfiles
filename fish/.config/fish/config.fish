@@ -26,7 +26,6 @@ fish_add_path --global ~/.cargo/bin           # Cargo executables
 fish_add_path --global ~/.bun/bin             # bun (node) executables
 set --export --global GOPATH ~/.go
 fish_add_path --global ~/.go/bin               # Golang executables
-fish_add_path --global ~/.claude/local        # Claude code
 
 if test (uname) = "Darwin"
     # launchd gives GUI apps a per-user TMPDIR but SSH logins get none, so tools
