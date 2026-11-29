@@ -63,11 +63,11 @@
     "Oh My Pi": {
       "favorite_config_option_values": {
         "model": [
-          "anthropic/claude-fable-5-1",
+          "anthropic/claude-fable-5-2",
           "anthropic/claude-sonnet-5-5",
           "anthropic/claude-haiku-5-5",
           "anthropic/claude-opus-5-5",
-          "anthropic/claude-mythos-5-1"
+          "anthropic/claude-mythos-5-2"
         ]
       },
       "type": "custom",
@@ -100,9 +100,6 @@
   "diff_view_style": "unified",
   "document_folding_ranges": "off",
   "edit_predictions": {
-    "ollama": {
-      "model": "qwen2.5-coder:7b-base",
-    },
     "allow_data_collection": "yes",
     "provider": "copilot",
   },
