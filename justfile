@@ -16,7 +16,7 @@ deps_arch := "bat direnv eza fd fish fzf git grc mosh neovim python-uv ripgrep s
 deps_ubuntu := "bat direnv eza fd-find fish fzf git grc mosh neovim ripgrep snapd stow tmux"
 
 # CLI packages to install via stow
-packages_cli := "bat bun direnv fish git gh grc npm nvim starship tmux uv yazi claude omp"
+packages_cli := "bat bun direnv fish git gh grc npm nvim starship tmux uv yazi claude omp rex"
 
 # Desktop packages to install via stow (macOS only)
 packages_gui := "ghostty wireshark ssh zed"
