@@ -106,9 +106,8 @@ vim.pack.add({
     { src = 'https://github.com/neovim/nvim-lspconfig',             name = 'nvim-lspconfig' },
     { src = 'https://github.com/folke/which-key.nvim',              name = 'which-key.nvim' },
     { src = 'https://github.com/lewis6991/gitsigns.nvim',           name = 'gitsigns.nvim' },
-    { src = 'https://github.com/akinsho/git-conflict.nvim',         name = 'git-conflict.nvim' },
     { src = 'https://github.com/brenoprata10/nvim-highlight-colors', name = 'nvim-highlight-colors' },
-    { src = 'https://github.com/tpope/vim-sleuth',                  name = 'vim-sleuth' },
+    { src = 'https://github.com/Darazaki/indent-o-matic',           name = 'indent-o-matic' },
     { src = 'https://github.com/mason-org/mason.nvim',              name = 'mason.nvim' },
     { src = 'https://github.com/RaafatTurki/hex.nvim',             name = 'hex.nvim' },
     { src = 'https://github.com/echasnovski/mini.pairs',            name = 'mini.pairs' },
@@ -116,7 +115,6 @@ vim.pack.add({
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter',   name = 'nvim-treesitter' },
 
     { src = 'https://github.com/folke/flash.nvim',                  name = 'flash.nvim' },
-    { src = 'https://github.com/kawre/neotab.nvim',                name = 'neotab.nvim' },
 }, { load = false, confirm = false })
 
 
@@ -278,7 +276,7 @@ require("blink.cmp").setup({
                 if cmp.is_visible() then
                     return cmp.select_next()
                 else
-                    return false -- Let tabout handle it
+                    return false -- Fall back to a literal Tab
                 end
             end,
             "fallback"
@@ -288,7 +286,7 @@ require("blink.cmp").setup({
                 if cmp.is_visible() then
                     return cmp.select_prev()
                 else
-                    return false -- Let tabout handle it
+                    return false -- Fall back to a literal Shift-Tab
                 end
             end,
             "fallback"
@@ -536,16 +534,13 @@ require("gitsigns").setup({
 })
 
 
--- Merge-conflict resolution: co/ct/cb/c0 to pick ours/theirs/both/none, ]x/[x to navigate.
-vim.cmd.packadd("git-conflict.nvim")
-require("git-conflict").setup({})
-
 -- Inline color highlighting for CSS/hex color values.
 vim.cmd.packadd("nvim-highlight-colors")
 require("nvim-highlight-colors").setup({})
 
 -- Auto-detect indentation style from file.
-vim.cmd.packadd("vim-sleuth")
+vim.cmd.packadd("indent-o-matic")
+require("indent-o-matic").setup({})
 
 -- LSP/DAP/formatter installer.
 vim.cmd.packadd("mason.nvim")
@@ -583,15 +578,6 @@ vim.api.nvim_create_autocmd("VimEnter", {
         })
         vim.keymap.set({ "n", "x", "o" }, "s", function() require("flash").jump() end,   { desc = "Flash" })
         vim.keymap.set("o",               "r", function() require("flash").remote() end, { desc = "Remote Flash" })
-    end,
-})
-
--- Tabout of brackets. Loaded on first insert.
-vim.api.nvim_create_autocmd("InsertEnter", {
-    once = true,
-    callback = function()
-        vim.cmd.packadd("neotab.nvim")
-        require("neotab").setup({})
     end,
 })
 
