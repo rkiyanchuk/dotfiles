@@ -39,7 +39,7 @@ just config-check          # DRY RUN: stow -nvv, detects conflicts — run befor
 just reconfig              # stow -Rvv after changing which files a package tracks
 just unconfig              # stow -Dvv, remove all symlinks
 just install-deps          # Brewfile / pacman / apt, per detected OS
-just plugins               # -> plugins-{tmux,yazi,claude,omp,fish}
+just plugins               # -> plugins-{yazi,omp,fish}
 just set-hostname <name>   # macOS only
 just obsidian-config pull ~/path/to/vault
 ```
@@ -76,9 +76,6 @@ Recipe graph: `default → config`; `config → config-cli, config-gui, plugins`
 - **Idempotent installers.** `plugins-omp` wraps `omp plugin` in a helper that
   swallows "already exists"/"already installed"; `plugins-yazi` tests
   `command -v ya`. New `plugins-*` recipes must be re-runnable.
-- **Installation never mutates tracked config.** `plugins-claude` finishes with
-  `git checkout -- claude/.claude/settings.json` because `plugin install`
-  force-enables every plugin; the curated enabled/disabled map lives in VCS.
 - **macOS gating**: standalone recipes use the `[macos]` attribute; steps inside
   a multi-OS recipe body use `if [[ "{{ os }}" == "macos" ]]`.
 - **Markdown** (see `claude/.claude/rules/markdown-formatting.md`): wrap prose

@@ -116,9 +116,7 @@ set-shell:
         sudo chsh -s "$FISH_PATH" {{ username }}
     fi
 
-# Install all third-party plugins and runtime deps. `plugins-claude` is
-# deliberately excluded: the `claude` package still deploys its config, but
-# installing Claude Code's plugins is opt-in via `just plugins-claude`.
+# Install all third-party plugins
 plugins: plugins-yazi plugins-omp plugins-fish
 
 # Install yazi packages (flavors/plugins) declared in package.toml
