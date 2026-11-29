@@ -28,10 +28,6 @@ set --export --global GOPATH ~/.go
 fish_add_path --global ~/.go/bin               # Golang executables
 
 if test (uname) = "Darwin"
-    # launchd gives GUI apps a per-user TMPDIR but SSH logins get none, so tools
-    # keying state off it (zmx sockets) would see /tmp instead and split in two.
-    set --query TMPDIR; or set --export --global TMPDIR (getconf DARWIN_USER_TEMP_DIR)
-
     test -x /opt/homebrew/bin/brew; and /opt/homebrew/bin/brew shellenv fish | source
     fish_add_path --global "/Applications/IntelliJ IDEA.app/Contents/MacOS" # Add IntelliJ IDEA
     fish_add_path --prepend --move (brew --prefix uutils-coreutils)/libexec/uubin # Add uutils coreutils to PATH, ensuring it takes precedence over macOS built-ins

@@ -4,9 +4,6 @@
 # Inserts a blank line between shell prompts
 add_newline = false
 
-# zmx session first; $all renders every other module in default order
-format = '${env_var.ZMX_SESSION}$all'
-
 [character]
 success_symbol = "[❯](green)"
 error_symbol = "[❯](red)"
@@ -24,12 +21,6 @@ ssh_only = false
 detect_env_vars = ['SSH_CONNECTION', 'LC_REX_REMOTE']
 format = '[@](dimmed)[$hostname]($style) '
 style = 'bold blue'
-
-[env_var.ZMX_SESSION]
-description = "zmx session indicator (icon only, no name)"
-symbol = " "
-format = '[$symbol]($style) '
-style = "green"
 
 [container]
 symbol = "󰆧"
