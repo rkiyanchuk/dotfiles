@@ -101,7 +101,7 @@ vim.pack.add({
 
     { src = 'https://github.com/stevearc/aerial.nvim',              name = 'aerial.nvim' },
     { src = 'https://github.com/nvim-lualine/lualine.nvim',         name = 'lualine.nvim' },
-    { src = 'https://github.com/saghen/blink.cmp',                  name = 'blink.cmp', version = 'v1' },
+    { src = 'https://github.com/saghen/blink.cmp',                  name = 'blink.cmp', version = vim.version.range('1.*') },
     { src = 'https://github.com/folke/snacks.nvim',                 name = 'snacks.nvim' },
     { src = 'https://github.com/neovim/nvim-lspconfig',             name = 'nvim-lspconfig' },
     { src = 'https://github.com/folke/which-key.nvim',              name = 'which-key.nvim' },
@@ -264,7 +264,7 @@ require("blink.cmp").setup({
             },
         },
         trigger = {
-            show_on_insert_on_trigger_character = true, -- Don't trigger on typing characters
+            show_on_insert_on_trigger_character = true, -- Show on entering insert after a trigger character
         },
     },
     keymap = {
@@ -292,7 +292,7 @@ require("blink.cmp").setup({
             "fallback"
         },
     },
-    fuzzy = { implementation = "lua" },
+    fuzzy = { implementation = "prefer_rust_with_warning" },
     signature = { enabled = true },
     sources = {
         providers = { lsp = { fallbacks = {} }, buffer = { score_offset = -50 } },
