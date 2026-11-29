@@ -13,7 +13,7 @@ reset := NORMAL
 
 username := env("USER")
 deps_arch := "bat direnv eza fd fish fzf git grc mosh neovim python-uv ripgrep starship stow tmux yazi"
-deps_ubuntu := "bat direnv eza fd-find fish fzf git grc mosh neovim ripgrep snapd stow tmux"
+deps_ubuntu := "bat direnv eza fd-find fish fzf git grc mosh ripgrep snapd stow tmux zoxide"
 
 # CLI packages to install via stow
 packages_cli := "bat bun direnv fish git gh grc npm nvim starship tmux uv yazi claude omp rex"
@@ -59,8 +59,15 @@ install-deps:
             ;;
         ubuntu)
             echo "{{ orange }}==> Installing packages via apt...{{ reset }}"
-            sudo apt update && sudo apt upgrade -y {{ deps_ubuntu }}
+            sudo apt update && sudo apt upgrade -y
             sudo apt install -y {{ deps_ubuntu }}
+            # apt's neovim predates the 0.12 vim.pack API, and yazi isn't packaged
+            sudo snap install nvim --classic
+            sudo snap install yazi --classic
+            # Debian renames these binaries to avoid name clashes
+            mkdir -p ~/.local/bin
+            ln -sf /usr/bin/batcat ~/.local/bin/bat
+            ln -sf /usr/bin/fdfind ~/.local/bin/fd
             # Install uv via Astral
             curl -LsSf https://astral.sh/uv/install.sh | sh
             # Starship needs to be installed separately on Ubuntu
