@@ -151,24 +151,6 @@
       },
     },
   },
-  "language_models": {
-    "anthropic": {
-      "available_models": [
-        {
-          "name": "claude-sonnet-5-5",
-          "display_name": "Claude Sonnet 5.5",
-          "max_tokens": 200000,
-          "max_output_tokens": 64000,
-        },
-        {
-          "name": "claude-haiku-5-5",
-          "display_name": "Claude Haiku 5.5",
-          "max_tokens": 200000,
-          "max_output_tokens": 64000,
-        },
-      ],
-    },
-  },
   "middle_click_paste": false,
   "minimap": {
     "show": "never",
