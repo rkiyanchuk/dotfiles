@@ -14,7 +14,7 @@ if status is-interactive; and type -q fzf; and type -q git
       --prompt='worktree ❯ ' \
       --delimiter='[\t\n]' --with-nth=1,2 --nth=1 --accept-nth=3 \
       --list-border=rounded \
-      --list-label=' ctrl-a: add · ctrl-x: remove ' \
+      --list-label=' ^a add · ^x remove ' \
       --list-label-pos='-3:bottom' \
       --color='list-label:dim' \
       --preview="git -C {3} hist -n 20 --color --graph" \

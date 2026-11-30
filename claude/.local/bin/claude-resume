@@ -234,7 +234,7 @@ if [ -z "$session_id" ]; then
         --delimiter='\t' --with-nth=1 --accept-nth=2,3 \
         --expect=ctrl-o \
         --list-border=rounded \
-        --list-label=' ctrl-x: delete  ·  ctrl-o: open in current dir ' \
+        --list-label=' ^o open in current dir · ^x delete ' \
         --list-label-pos='-3:bottom' \
         --color='list-label:dim' \
         --preview-window='right,50%,wrap' \
