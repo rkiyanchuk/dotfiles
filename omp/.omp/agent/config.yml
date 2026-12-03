@@ -73,7 +73,7 @@ stt:
   enabled: true
 startup:
   quiet: false
-  checkUpdate: false
+  checkUpdate: true
 power:
   sleepPrevention: system
 memory:
@@ -152,7 +152,7 @@ disabledExtensions:
   - skill:constant-time-testing
 emojiAutocomplete: false
 update:
-  auto: true
+  auto: false
 tools:
   restrictedFolders:
     - ~/Documents/Profession
