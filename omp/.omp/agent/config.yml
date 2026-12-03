@@ -119,7 +119,7 @@ collab:
   displayName: rkiyanchuk
 display:
   showTurnTime: true
-  hideToolActivity: false
+  toolActivity: concise
 title:
   icons: boring
 disabledExtensions:
