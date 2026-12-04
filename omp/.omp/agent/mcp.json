@@ -4,6 +4,10 @@
     "apple-events": {
       "command": "npx",
       "args": ["-y", "mcp-server-apple-events"]
+    },
+    "apple-mail": {
+      "command": "apple-mail-mcp",
+      "args": ["--watch"]
     }
   },
   "disabledServers": [
