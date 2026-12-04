@@ -12,7 +12,7 @@
     "font_family": "IBM Plex Sans Light",
     "code_font_family": "Iosevka Nerd Font",
   },
-  "agent_ui_font_size": 18.0,
+  "agent_ui_font_size": 19.0,
   "active_pane_modifiers": {
     "inactive_opacity": 0.8,
   },
