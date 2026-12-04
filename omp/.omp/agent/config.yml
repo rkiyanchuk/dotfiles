@@ -11,7 +11,7 @@ modelRoles:
   smol: anthropic/claude-sonnet-5-5
   vision: openai-codex/gpt-6.2-sol:auto
   plan: anthropic/claude-opus-5-5:auto
-  advisor: openai-codex/gpt-6.2-sol:auto
+  advisor: openai-codex/gpt-6.2-astra:auto
   security: anthropic/claude-mythos-5-2:auto
 cycleOrder:
   - default
